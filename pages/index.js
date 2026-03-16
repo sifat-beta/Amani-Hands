@@ -38,34 +38,49 @@ export default function Home() {
         {/* App column */}
         <div style={{
           width:'100%', maxWidth:480, minHeight:'100vh',
-          background:'linear-gradient(180deg,#87D4F5 0%,#B0E8FF 36%,#52CC8A 36%,#3A9E6A 100%)',
+          background:'linear-gradient(180deg,#5BB8E8 0%,#5BB8E8 28%,#52CC8A 28%,#3A9E6A 100%)',
           fontFamily:'Nunito, sans-serif',
           position:'relative',
           overflowX:'hidden',
         }}>
 
-          {/* ── Clouds (z=0, behind everything) ── */}
-          <Cloud style={{ top:14, left:'3%',  width:106, height:38, zIndex:0 }} />
-          <Cloud style={{ top:4,  right:'5%', width:128, height:46, zIndex:0 }} />
-          <Cloud style={{ top:52, left:'32%', width:82,  height:30, zIndex:0 }} />
+          {/* ── Clouds (pushed well below header, z=0) ── */}
+          <Cloud style={{ top:110, left:'3%',  width:106, height:38, zIndex:0 }} />
+          <Cloud style={{ top:90,  right:'5%', width:128, height:46, zIndex:0 }} />
+          <Cloud style={{ top:145, left:'32%', width:82,  height:30, zIndex:0 }} />
 
-          {/* ── Header (z=10, always on top of clouds) ── */}
+          {/* ── Header (z=10, solid background so clouds never bleed through) ── */}
           <div style={{
             position:'relative', zIndex:10,
+            background:'linear-gradient(180deg,#5BB8E8 0%,#5BB8E8 100%)',
             display:'flex', alignItems:'center', justifyContent:'space-between',
-            padding:'18px 18px 10px',
+            padding:'18px 18px 12px',
           }}>
             {/* Left: fox + greeting */}
             <div style={{ display:'flex', alignItems:'center', gap:10, minWidth:0 }}>
-              {/* Fox avatar — hard width/height so it never expands */}
-              <div style={{ width:44, height:44, flexShrink:0 }}>
+              <div style={{
+                width:48, height:48, flexShrink:0,
+                borderRadius:'50%',
+                border:'3px solid rgba(255,255,255,0.9)',
+                boxShadow:'0 3px 10px rgba(0,0,0,0.18)',
+                overflow:'hidden',
+                background:'#F57C00',
+              }}>
                 <FoxSVG />
               </div>
               <div style={{ minWidth:0 }}>
-                <div style={{ fontSize:12, fontWeight:700, color:'rgba(255,255,255,0.88)', whiteSpace:'nowrap' }}>
+                <div style={{
+                  fontSize:13, fontWeight:800,
+                  color:'#1B4A6B',
+                  whiteSpace:'nowrap',
+                }}>
                   Hello, Amani! 👋
                 </div>
-                <div style={{ fontSize:16, fontWeight:900, color:'white', lineHeight:1.15, whiteSpace:'nowrap' }}>
+                <div style={{
+                  fontSize:17, fontWeight:900,
+                  color:'#0D2E45',
+                  lineHeight:1.15, whiteSpace:'nowrap',
+                }}>
                   Let&apos;s Learn! 🎉
                 </div>
               </div>
@@ -73,9 +88,9 @@ export default function Home() {
 
             {/* Right: star counter */}
             <div style={{
-              background:'rgba(255,255,255,0.95)', borderRadius:28,
+              background:'white', borderRadius:28,
               padding:'8px 16px', fontWeight:900, fontSize:17, color:'#1B3A2A',
-              boxShadow:'0 4px 12px rgba(0,0,0,0.12)', flexShrink:0, marginLeft:8,
+              boxShadow:'0 4px 12px rgba(0,0,0,0.14)', flexShrink:0, marginLeft:8,
             }}>
               ⭐ {mounted ? stars : 0}
             </div>
@@ -84,15 +99,16 @@ export default function Home() {
           {/* ── App title ── */}
           <div style={{
             position:'relative', zIndex:10,
-            textAlign:'center', paddingBottom:10,
+            textAlign:'center', padding:'10px 0 14px',
+            background:'#5BB8E8',
           }}>
             <div style={{
               display:'inline-block',
-              background:'rgba(255,255,255,0.22)',
-              borderRadius:20, padding:'5px 20px',
-              fontWeight:900, fontSize:20, color:'white',
-              letterSpacing:0.5,
-              textShadow:'0 2px 8px rgba(0,0,0,0.12)',
+              background:'white',
+              borderRadius:20, padding:'7px 22px',
+              fontWeight:900, fontSize:19, color:'#1B3A2A',
+              letterSpacing:0.3,
+              boxShadow:'0 3px 12px rgba(0,0,0,0.12)',
             }}>
               🌟 Amani&apos;s Learning
             </div>
@@ -132,9 +148,9 @@ export default function Home() {
             padding:'0 18px 10px', position:'relative', zIndex:10,
             display:'flex', alignItems:'center', justifyContent:'space-between',
           }}>
-            <div style={{ fontWeight:900, fontSize:17, color:'white' }}>All Games</div>
+            <div style={{ fontWeight:900, fontSize:17, color:'white', textShadow:'0 1px 4px rgba(0,0,0,0.25)' }}>All Games</div>
             <div style={{
-              background:'rgba(255,255,255,0.2)', borderRadius:20,
+              background:'rgba(0,0,0,0.18)', borderRadius:20,
               padding:'4px 12px', fontSize:12, fontWeight:800, color:'white',
             }}>
               {mounted ? completed.length : 0}/{GAMES.length} done
