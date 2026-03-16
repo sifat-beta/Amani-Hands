@@ -3,14 +3,147 @@ import { useGame } from '../context/GameContext';
 import { DAILY_PACKS } from '../lib/gameData';
 import Head from 'next/head';
 
+/* ─── Game Card Icons (custom SVG, always crisp and colorful) ─── */
+
+function IconLetterQuiz() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Big letter A */}
+      <path d="M14 42 L28 12 L42 42" stroke="white" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      <line x1="19" y1="32" x2="37" y2="32" stroke="white" strokeWidth="5" strokeLinecap="round"/>
+      {/* Small dot accent */}
+      <circle cx="44" cy="14" r="4" fill="#FFD93D"/>
+    </svg>
+  );
+}
+
+function IconCountPick() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Stars to count */}
+      <polygon points="14,22 16.5,15 19,22 26,22 20.5,26.5 22.5,34 16.5,29.5 10.5,34 12.5,26.5 7,22" fill="#FFD93D"/>
+      <polygon points="36,18 37.8,12.5 39.6,18 45,18 40.8,21.3 42.4,27 37.8,23.5 33.2,27 34.8,21.3 30.6,18" fill="#FFD93D"/>
+      <polygon points="26,40 27.5,35 29,40 34,40 30.2,43 31.6,48 27.5,45 23.4,48 24.8,43 21,40" fill="#FFD93D"/>
+      {/* Number badge */}
+      <circle cx="44" cy="40" r="9" fill="white"/>
+      <text x="44" y="44" textAnchor="middle" fontFamily="Nunito,sans-serif" fontWeight="900" fontSize="11" fill="#E65100">3</text>
+    </svg>
+  );
+}
+
+function IconShapeQuest() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Circle */}
+      <circle cx="17" cy="18" r="9" fill="#FF6B6B"/>
+      {/* Triangle */}
+      <polygon points="39,10 50,30 28,30" fill="#FFD93D"/>
+      {/* Square */}
+      <rect x="9" y="31" width="16" height="16" rx="4" fill="#4ECDC4"/>
+      {/* Star */}
+      <polygon points="42,32 44,38 50,38 45.5,42 47,48 42,44.5 37,48 38.5,42 34,38 40,38" fill="white"/>
+    </svg>
+  );
+}
+
+function IconColorWorld() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Paint palette shape */}
+      <ellipse cx="28" cy="30" rx="19" ry="17" fill="rgba(255,255,255,0.3)"/>
+      <ellipse cx="28" cy="30" rx="19" ry="17" fill="none" stroke="white" strokeWidth="3"/>
+      {/* Color dots */}
+      <circle cx="18" cy="24" r="5" fill="#E53935"/>
+      <circle cx="28" cy="18" r="5" fill="#FFD93D"/>
+      <circle cx="38" cy="24" r="5" fill="#1565C0"/>
+      <circle cx="38" cy="36" r="5" fill="#43A047"/>
+      <circle cx="18" cy="36" r="5" fill="#E91E63"/>
+      {/* Thumb hole */}
+      <circle cx="33" cy="37" r="5" fill="rgba(255,255,255,0.4)"/>
+      {/* Brush */}
+      <rect x="36" y="8" width="5" height="18" rx="2.5" fill="white" transform="rotate(35 36 8)"/>
+      <ellipse cx="44" cy="10" rx="3.5" ry="5" fill="#FFD93D" transform="rotate(35 44 10)"/>
+    </svg>
+  );
+}
+
+function IconAnimalKingdom() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Lion face */}
+      {/* Mane */}
+      {[0,40,80,120,160,200,240,280,320].map((a,i)=>{
+        const r=a*Math.PI/180;
+        return <ellipse key={i} cx={28+Math.cos(r)*17} cy={28+Math.sin(r)*17} rx="6" ry="8" fill="#FFB300" transform={`rotate(${a} ${28+Math.cos(r)*17} ${28+Math.sin(r)*17})`}/>;
+      })}
+      {/* Head */}
+      <circle cx="28" cy="28" r="14" fill="#FFCC02"/>
+      {/* Ears */}
+      <circle cx="17" cy="17" r="5" fill="#FFCC02"/>
+      <circle cx="39" cy="17" r="5" fill="#FFCC02"/>
+      {/* Snout */}
+      <ellipse cx="28" cy="33" rx="7" ry="5" fill="#FFB300"/>
+      {/* Eyes */}
+      <circle cx="23" cy="26" r="3" fill="white"/><circle cx="33" cy="26" r="3" fill="white"/>
+      <circle cx="24" cy="26.5" r="1.8" fill="#111"/><circle cx="34" cy="26.5" r="1.8" fill="#111"/>
+      {/* Nose */}
+      <ellipse cx="28" cy="31" rx="2.5" ry="1.8" fill="#E65100"/>
+      {/* Smile */}
+      <path d="M24 34 Q28 37 32 34" stroke="#E65100" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+function IconShadowMatch() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Shadow star (dark) */}
+      <polygon points="18,42 20.5,34 14,29 22,29 25,21 28,29 36,29 29.5,34 32,42 25,37.5" fill="rgba(0,0,0,0.35)"/>
+      {/* Bright star (colourful) */}
+      <polygon points="34,36 36,30 30,26 37,26 39.5,19.5 42,26 49,26 43,30 45,36 39.5,32" fill="#FFD93D"/>
+      <polygon points="34,36 36,30 30,26 37,26 39.5,19.5 42,26 49,26 43,30 45,36 39.5,32" fill="none" stroke="white" strokeWidth="1.5"/>
+      {/* Arrow hint */}
+      <path d="M26,28 L32,24" stroke="white" strokeWidth="2.5" strokeLinecap="round" markerEnd="url(#arr)"/>
+      <circle cx="24" cy="30" r="3.5" fill="white" opacity="0.7"/>
+    </svg>
+  );
+}
+
+function IconTraceLetters() {
+  return (
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="56" height="56" rx="14" fill="rgba(255,255,255,0.22)"/>
+      {/* Dotted letter B guide */}
+      <path d="M16 42 L16 14 L30 14 Q38 14 38 22 Q38 28 30 28 L16 28 L30 28 Q40 28 40 35 Q40 42 30 42 Z"
+        fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="4" strokeDasharray="4 3" strokeLinecap="round" strokeLinejoin="round"/>
+      {/* Colourful trace trail */}
+      <path d="M16 42 L16 14 L29 14 Q36 14 36 21 Q36 27 29 27"
+        fill="none" stroke="#FF6B6B" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
+      {/* Pencil */}
+      <rect x="37" y="8" width="6" height="20" rx="3" fill="white" transform="rotate(40 37 8)"/>
+      <polygon points="44,28 47,35 41,33" fill="#FFD93D"/>
+      <rect x="37" y="8" width="6" height="5" rx="2" fill="#FFB3B3" transform="rotate(40 37 8)"/>
+      {/* sparkle dots on trail */}
+      <circle cx="16" cy="28" r="3" fill="#FFD93D"/>
+      <circle cx="22" cy="16" r="2.5" fill="#4ECDC4"/>
+    </svg>
+  );
+}
+
 const GAMES = [
-  { id:'alphabet', route:'/alphabet', emoji:'🔤', title:'Letter Quiz',    sub:'A–Z · 26 rounds',        bg:'linear-gradient(135deg,#1565C0,#42A5F5)', shadow:'rgba(21,101,192,0.35)' },
-  { id:'numbers',  route:'/numbers',  emoji:'🔢', title:'Count & Pick',   sub:'1–20 · 20 rounds',       bg:'linear-gradient(135deg,#E65100,#FFA726)', shadow:'rgba(230,81,0,0.35)'   },
-  { id:'shapes',   route:'/shapes',   emoji:'🔷', title:'Shape Quest',    sub:'12 shapes · 24 rounds',  bg:'linear-gradient(135deg,#6A1B9A,#AB47BC)', shadow:'rgba(106,27,154,0.35)' },
-  { id:'colors',   route:'/colors',   emoji:'🎨', title:'Color World',    sub:'10 colors · 30 rounds',  bg:'linear-gradient(135deg,#2E7D32,#66BB6A)', shadow:'rgba(46,125,50,0.35)'  },
-  { id:'animals',  route:'/animals',  emoji:'🐾', title:'Animal Kingdom', sub:'20 animals · 40 rounds', bg:'linear-gradient(135deg,#AD1457,#F06292)', shadow:'rgba(173,20,87,0.35)'  },
-  { id:'shadow',   route:'/shadow',   emoji:'🌑', title:'Shadow Match',   sub:'Drag to shadow',         bg:'linear-gradient(135deg,#37474F,#78909C)', shadow:'rgba(55,71,79,0.35)'   },
-  { id:'trace',    route:'/trace',    emoji:'✏️', title:'Trace Letters',  sub:'A–Z · 26 letters',       bg:'linear-gradient(135deg,#F57F17,#FFCA28)', shadow:'rgba(245,127,23,0.35)' },
+  { id:'alphabet', route:'/alphabet', Icon:IconLetterQuiz,   title:'Letter Quiz',    sub:'A–Z · 26 rounds',        bg:'linear-gradient(135deg,#1565C0,#42A5F5)', shadow:'rgba(21,101,192,0.35)' },
+  { id:'numbers',  route:'/numbers',  Icon:IconCountPick,    title:'Count & Pick',   sub:'1–20 · 20 rounds',       bg:'linear-gradient(135deg,#E65100,#FFA726)', shadow:'rgba(230,81,0,0.35)'   },
+  { id:'shapes',   route:'/shapes',   Icon:IconShapeQuest,   title:'Shape Quest',    sub:'12 shapes · 24 rounds',  bg:'linear-gradient(135deg,#6A1B9A,#AB47BC)', shadow:'rgba(106,27,154,0.35)' },
+  { id:'colors',   route:'/colors',   Icon:IconColorWorld,   title:'Color World',    sub:'10 colors · 30 rounds',  bg:'linear-gradient(135deg,#2E7D32,#66BB6A)', shadow:'rgba(46,125,50,0.35)'  },
+  { id:'animals',  route:'/animals',  Icon:IconAnimalKingdom,title:'Animal Kingdom', sub:'20 animals · 40 rounds', bg:'linear-gradient(135deg,#AD1457,#F06292)', shadow:'rgba(173,20,87,0.35)'  },
+  { id:'shadow',   route:'/shadow',   Icon:IconShadowMatch,  title:'Shadow Match',   sub:'Drag to shadow',         bg:'linear-gradient(135deg,#37474F,#78909C)', shadow:'rgba(55,71,79,0.35)'   },
+  { id:'trace',    route:'/trace',    Icon:IconTraceLetters, title:'Trace Letters',  sub:'A–Z · 26 letters',       bg:'linear-gradient(135deg,#F57F17,#FFCA28)', shadow:'rgba(245,127,23,0.35)' },
 ];
 
 function getTodayPack() {
@@ -222,6 +355,7 @@ function PressButton({ label, onClick }) {
 }
 
 function GameCard({ game, done, delay, onClick }) {
+  const { Icon } = game;
   return (
     <div
       onClick={onClick}
@@ -233,7 +367,7 @@ function GameCard({ game, done, delay, onClick }) {
         cursor:'pointer', position:'relative', overflow:'hidden',
         boxShadow:`0 6px 0 ${game.shadow}, 0 10px 24px ${game.shadow}`,
         animation:`slideUp 0.5s ${delay}s ease-out both`,
-        transition:'transform 0.12s', minHeight:126,
+        transition:'transform 0.12s', minHeight:140,
         display:'flex', flexDirection:'column', justifyContent:'flex-end',
       }}
     >
@@ -244,9 +378,12 @@ function GameCard({ game, done, delay, onClick }) {
           padding:'2px 7px', fontSize:11, fontWeight:900, color:'white',
         }}>✅</div>
       )}
-      <div style={{ fontSize:36, marginBottom:5, lineHeight:1 }}>{game.emoji}</div>
-      <div style={{ fontWeight:900, fontSize:14, color:'white', lineHeight:1.2 }}>{game.title}</div>
-      <div style={{ fontSize:11, color:'rgba(255,255,255,0.75)', fontWeight:700, marginTop:2 }}>{game.sub}</div>
+      {/* SVG Icon top-left */}
+      <div style={{ marginBottom:10, width:56, height:56 }}>
+        <Icon />
+      </div>
+      <div style={{ fontWeight:900, fontSize:15, color:'white', lineHeight:1.2 }}>{game.title}</div>
+      <div style={{ fontSize:11, color:'rgba(255,255,255,0.8)', fontWeight:700, marginTop:3 }}>{game.sub}</div>
     </div>
   );
 }
