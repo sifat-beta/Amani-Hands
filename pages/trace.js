@@ -161,21 +161,43 @@ export default function TracePage() {
     redraw(round);
   }, [round, redraw]);
 
-  const checkCoverage = useCallback((x,y) => {
-    coverageRef.current.add(`${Math.round(x/10)},${Math.round(y/10)}`);
+  const checkCoverage = useCallback((x, y) => {
     const lr = LETTERS[round];
+
+    // ── Only count this point if it's within 36px of any guide segment ──
+    let nearPath = false;
+    outer: for (const stroke of lr.guide) {
+      for (let i = 1; i < stroke.length; i++) {
+        const x1 = stroke[i-1][0]*CW, y1 = stroke[i-1][1]*CH;
+        const x2 = stroke[i][0]*CW,   y2 = stroke[i][1]*CH;
+        // Distance from point to segment
+        const dx = x2-x1, dy = y2-y1;
+        const lenSq = dx*dx + dy*dy;
+        let t = lenSq > 0 ? ((x-x1)*dx + (y-y1)*dy) / lenSq : 0;
+        t = Math.max(0, Math.min(1, t));
+        const dist = Math.hypot(x - (x1+t*dx), y - (y1+t*dy));
+        if (dist < 36) { nearPath = true; break outer; }
+      }
+    }
+    if (nearPath) {
+      coverageRef.current.add(`${Math.round(x/8)},${Math.round(y/8)}`);
+    }
+
+    // ── Total guide cells expected ──
     let total = 0;
     lr.guide.forEach(stroke => {
-      for(let i=1;i<stroke.length;i++){
-        const x1=stroke[i-1][0]*CW,y1=stroke[i-1][1]*CH;
-        const x2=stroke[i][0]*CW,y2=stroke[i][1]*CH;
-        total+=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/10));
+      for (let i = 1; i < stroke.length; i++) {
+        const x1=stroke[i-1][0]*CW, y1=stroke[i-1][1]*CH;
+        const x2=stroke[i][0]*CW,   y2=stroke[i][1]*CH;
+        total += Math.max(1, Math.ceil(Math.hypot(x2-x1, y2-y1) / 8));
       }
     });
-    const pct=Math.min(100,Math.round(coverageRef.current.size/Math.max(total,1)*140));
+
+    // ── No inflation — raw percentage, threshold 70% ──
+    const pct = Math.min(100, Math.round(coverageRef.current.size / Math.max(total, 1) * 100));
     setFillPct(pct);
     return pct;
-  },[round]);
+  }, [round]);
 
   const getPt = (e) => {
     const canvas=canvasRef.current;
@@ -208,7 +230,7 @@ export default function TracePage() {
       ctx.strokeStyle=color;ctx.lineWidth=24;ctx.lineCap='round';ctx.setLineDash([]);ctx.stroke();
     }
     const pct=checkCoverage(pt.x,pt.y);
-    if(pct>=60&&!isDone){
+    if (pct >= 70 && !isDone) {
       drawingRef.current=false;
       playSuccess();
       setIsDone(true);
@@ -269,9 +291,21 @@ export default function TracePage() {
           {r.hint}
         </div>
 
-        {/* Fill progress */}
-        <div style={{width:'calc(100% - 36px)',height:8,background:'rgba(255,255,255,0.3)',borderRadius:10,overflow:'hidden',marginBottom:10}}>
-          <div style={{height:'100%',background:r.color,borderRadius:10,width:`${Math.min(fillPct,100)}%`,transition:'width 0.15s'}}/>
+        {/* Fill progress bar with label */}
+        <div style={{ width:'calc(100% - 36px)', marginBottom:4 }}>
+          <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
+            <span style={{ fontSize:12, fontWeight:800, color:'rgba(255,255,255,0.9)' }}>
+              {fillPct < 30 ? '✏️ Start tracing!' : fillPct < 60 ? '🎨 Keep going!' : fillPct < 70 ? '⭐ Almost there!' : '✅ Done!'}
+            </span>
+            <span style={{ fontSize:12, fontWeight:800, color:'rgba(255,255,255,0.9)' }}>{fillPct}%</span>
+          </div>
+          <div style={{ height:10, background:'rgba(255,255,255,0.3)', borderRadius:10, overflow:'hidden' }}>
+            <div style={{
+              height:'100%', borderRadius:10,
+              background: fillPct >= 70 ? '#4CAF50' : fillPct >= 50 ? '#FFD93D' : 'white',
+              width:`${fillPct}%`, transition:'width 0.15s',
+            }}/>
+          </div>
         </div>
 
         {/* Canvas */}
