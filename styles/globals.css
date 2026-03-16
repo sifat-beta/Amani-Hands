@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;
+  background: #52CC8A;
+  min-height: 100vh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Portrait centering on desktop */
+#__next { min-height: 100vh; background: #52CC8A; }
+
+/* ─── Keyframes ─── */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes wiggle {
+  0%   { transform: rotate(0deg) translateX(0); }
+  20%  { transform: rotate(-8deg) translateX(-5px); }
+  40%  { transform: rotate(8deg)  translateX(5px); }
+  60%  { transform: rotate(-5deg) translateX(-3px); }
+  80%  { transform: rotate(5deg)  translateX(3px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+@keyframes pop {
+  0%   { transform: scale(0) rotate(-15deg); opacity:0; }
+  65%  { transform: scale(1.22) rotate(4deg); opacity:1; }
+  100% { transform: scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(28px); opacity:0; }
+  to   { transform: translateY(0); opacity:1; }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-30px) rotate(0deg) scale(1); opacity:1; }
+  100% { transform: translateY(105vh) rotate(720deg) scale(0.5); opacity:0; }
+}
+@keyframes starPop {
+  0%   { transform: scale(0) rotate(-10deg); opacity:0; }
+  65%  { transform: scale(1.25) rotate(4deg); opacity:1; }
+  100% { transform: scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes trainChug {
+  0%,100% { transform: translateX(0) rotate(0deg); }
+  25%     { transform: translateX(2px) rotate(0.5deg); }
+  75%     { transform: translateX(-2px) rotate(-0.5deg); }
+}
+@keyframes countBounce {
+  0%  { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100%{ transform: scale(1); }
+}
